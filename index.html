@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Kripa ❤️</title>
+  <style>
+    :root {
+      --gap: 16px;
+      --safe: 14px;
+      --no-width: 120px;
+      --no-height: 50px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0710;
+      color: white;
+      font-family: Georgia, serif;
+    }
+
+    body {
+      position: relative;
+    }
+
+    /* ================= BACKGROUND ================= */
+    .wall {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+      padding: var(--gap);
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .col {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+    }
+
+    .track {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      will-change: transform;
+    }
+
+    .track img {
+      width: 100%;
+      height: calc(100vh - (var(--gap) * 2));
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.38);
+      filter: saturate(1.1) contrast(1.05) brightness(1);
+      user-select: none;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .track-a {
+      animation: scrollUp 44s linear infinite;
+    }
+
+    .track-b {
+      animation: scrollDown 50s linear infinite;
+    }
+
+    .track-c {
+      animation: scrollUp 47s linear infinite;
+    }
+
+    @keyframes scrollUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(calc(-100vh - var(--gap))); }
+    }
+
+    @keyframes scrollDown {
+      from { transform: translateY(calc(-100vh - var(--gap))); }
+      to { transform: translateY(0); }
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(255, 170, 200, 0.08), transparent 35%),
+        linear-gradient(to bottom, rgba(10, 7, 12, 0.25), rgba(10, 7, 12, 0.55)),
+        rgba(0, 0, 0, 0.16);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ================= CARD ================= */
+    .center {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      padding: 24px;
+    }
+
+    .card {
+      position: relative;
+      width: min(92vw, 640px);
+      max-width: 640px;
+      padding: 40px 28px 36px;
+      text-align: center;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 15px 0 0;
+      opacity: 0.92;
+      font-size: clamp(1rem, 2vw, 1.08rem);
+      line-height: 1.6;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* ================= BUTTONS ================= */
+    .button-zone {
+      position: relative;
+      width: 100%;
+      height: 110px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      min-width: 120px;
+      height: 50px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .yes {
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      transform: translateX(-70px);
+      background: linear-gradient(45deg, #ff4d8d, #ff7aa8);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .yes:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 16px 34px rgba(255, 77, 141, 0.35);
+    }
+
+    .yes:active {
+      transform: translateX(-70px) scale(0.98);
+    }
+
+    .no {
+      position: fixed;
+      left: 0;
+      top: 0;
+      min-width: 120px;
+      height: 50px;
+      background: linear-gradient(45deg, #7e8792, #9aa2ac);
+      color: white;
+      pointer-events: none; /* impossible to click */
+      z-index: 30;
+      opacity: 1;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow:
+        0 16px 34px rgba(0,0,0,0.35),
+        0 0 0 1px rgba(255,255,255,0.08) inset;
+      transition:
+        left 0.18s ease,
+        top 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        opacity 0.18s ease;
+    }
+
+    .no.visible-pop {
+      transform: scale(1.04);
+      box-shadow:
+        0 20px 40px rgba(0,0,0,0.42),
+        0 0 0 1px rgba(255,255,255,0.1) inset,
+        0 0 22px rgba(255,255,255,0.14);
+    }
+
+    /* ================= LOVE STATE ================= */
+    .love {
+      display: none;
+      animation: fadeUp 0.65s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= HEARTS ================= */
+    .heart {
+      position: fixed;
+      bottom: -24px;
+      font-size: 20px;
+      animation: floatHeart 6s linear forwards;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    @keyframes floatHeart {
+      to {
+        transform: translateY(-110vh) translateX(var(--drift));
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --gap: 12px;
+      }
+
+      .card {
+        padding: 32px 20px 28px;
+        border-radius: 24px;
+      }
+
+      .button-zone {
+        height: 96px;
+      }
+
+      .yes {
+        top: 14px;
+        transform: translateX(-60px);
+        min-width: 110px;
+      }
+
+      .yes:active {
+        transform: translateX(-60px) scale(0.98);
+      }
+
+      .no {
+        min-width: 110px;
+      }
+
+      .track img {
+        height: calc(100vh - (var(--gap) * 2));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wall" aria-hidden="true">
+    <div class="col">
+      <div class="track track-a">
+        <img src="Kripa1/image1.jpeg" alt="Kripa photo 1">
+        <img src="Kripa1/image2.jpeg" alt="Kripa photo 2">
+        <img src="Kripa1/image3.jpeg" alt="Kripa photo 3">
+        <img src="Kripa1/image1.jpeg" alt="Kripa photo 1 repeat">
+        <img src="Kripa1/image2.jpeg" alt="Kripa photo 2 repeat">
+        <img src="Kripa1/image3.jpeg" alt="Kripa photo 3 repeat">
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="track track-b">
+        <img src="Kripa1/image4.jpeg" alt="Kripa photo 4">
+        <img src="Kripa1/image5.jpeg" alt="Kripa photo 5">
+        <img src="Kripa1/image6.jpeg" alt="Kripa photo 6">
+        <img src="Kripa1/image4.jpeg" alt="Kripa photo 4 repeat">
+        <img src="Kripa1/image5.jpeg" alt="Kripa photo 5 repeat">
+        <img src="Kripa1/image6.jpeg" alt="Kripa photo 6 repeat">
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="track track-c">
+        <img src="Kripa1/image7.jpeg" alt="Kripa photo 7">
+        <img src="Kripa1/image8.jpeg" alt="Kripa photo 8">
+        <img src="Kripa1/image9.jpeg" alt="Kripa photo 9">
+        <img src="Kripa1/image7.jpeg" alt="Kripa photo 7 repeat">
+        <img src="Kripa1/image8.jpeg" alt="Kripa photo 8 repeat">
+        <img src="Kripa1/image9.jpeg" alt="Kripa photo 9 repeat">
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay"></div>
+
+  <div class="center">
+    <div class="card">
+      <div id="main">
+        <h1>Kripa, will you be my girlfriend?</h1>
+        <p>You already know the right answer ❤️</p>
+
+        <div class="button-zone">
+          <button class="btn yes" id="yesBtn" type="button">Yes</button>
+        </div>
+      </div>
+
+      <div id="love" class="love">
+        <h1>I love you so much, Kripa ❤️</h1>
+      </div>
+    </div>
+  </div>
+
+  <button id="noBtn" class="btn no" type="button" aria-hidden="true">No</button>
+
+  <audio id="music" src="music.mp3" preload="auto"></audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const main = document.getElementById("main");
+    const love = document.getElementById("love");
+    const music = document.getElementById("music");
+
+    let heartInterval = null;
+    let noReady = false;
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function rectsOverlap(a, b, gap = 18) {
+      return !(
+        a.right + gap < b.left ||
+        a.left - gap > b.right ||
+        a.bottom + gap < b.top ||
+        a.top - gap > b.bottom
+      );
+    }
+
+    function getNoSize() {
+      const rect = noBtn.getBoundingClientRect();
+      return {
+        width: rect.width || 120,
+        height: rect.height || 50
+      };
+    }
+
+    function placeNoNearYesInitially() {
+      const yesRect = yesBtn.getBoundingClientRect();
+      const noSize = getNoSize();
+
+      let left = yesRect.right + 18;
+      let top = yesRect.top;
+
+      if (left + noSize.width > window.innerWidth - varSafe()) {
+        left = yesRect.left - noSize.width - 18;
+      }
+
+      if (left < varSafe()) {
+        left = clamp((yesRect.left + yesRect.right) / 2 - noSize.width / 2, varSafe(), window.innerWidth - noSize.width - varSafe());
+        top = yesRect.bottom + 16;
+      }
+
+      left = clamp(left, varSafe(), window.innerWidth - noSize.width - varSafe());
+      top = clamp(top, varSafe(), window.innerHeight - noSize.height - varSafe());
+
+      const candidate = {
+        left,
+        top,
+        right: left + noSize.width,
+        bottom: top + noSize.height
+      };
+
+      if (rectsOverlap(candidate, yesRect, 16)) {
+        top = clamp(yesRect.bottom + 16, varSafe(), window.innerHeight - noSize.height - varSafe());
+      }
+
+      noBtn.style.left = left + "px";
+      noBtn.style.top = top + "px";
+      noBtn.classList.add("visible-pop");
+      noReady = true;
+    }
+
+    function varSafe() {
+      return 14;
+    }
+
+    function moveNoToSafeRandomSpot() {
+      const yesRect = yesBtn.getBoundingClientRect();
+      const noSize = getNoSize();
+
+      const margin = varSafe();
+      const maxLeft = window.innerWidth - noSize.width - margin;
+      const maxTop = window.innerHeight - noSize.height - margin;
+
+      let best = null;
+      let tries = 0;
+
+      while (tries < 400) {
+        const left = Math.random() * (maxLeft - margin) + margin;
+        const top = Math.random() * (maxTop - margin) + margin;
+
+        const candidate = {
+          left,
+          top,
+          right: left + noSize.width,
+          bottom: top + noSize.height
+        };
+
+        if (!rectsOverlap(candidate, yesRect, 28)) {
+          best = { left, top };
+          break;
+        }
+
+        tries++;
+      }
+
+      if (!best) {
+        best = {
+          left: clamp(margin, margin, maxLeft),
+          top: clamp(margin, margin, maxTop)
+        };
+      }
+
+      noBtn.style.left = best.left + "px";
+      noBtn.style.top = best.top + "px";
+
+      noBtn.classList.remove("visible-pop");
+      void noBtn.offsetWidth;
+      noBtn.classList.add("visible-pop");
+    }
+
+    function pointerNearNo(x, y) {
+      const rect = noBtn.getBoundingClientRect();
+      const buffer = 95;
+
+      return (
+        x > rect.left - buffer &&
+        x < rect.right + buffer &&
+        y > rect.top - buffer &&
+        y < rect.bottom + buffer
+      );
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      if (!noReady || love.style.display === "block") return;
+      if (pointerNearNo(e.clientX, e.clientY)) {
+        moveNoToSafeRandomSpot();
+      }
+    });
+
+    document.addEventListener("touchstart", (e) => {
+      if (!noReady || love.style.display === "block") return;
+      const touch = e.touches[0];
+      if (touch && pointerNearNo(touch.clientX, touch.clientY)) {
+        moveNoToSafeRandomSpot();
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      if (!noReady || love.style.display === "block") return;
+      const touch = e.touches[0];
+      if (touch && pointerNearNo(touch.clientX, touch.clientY)) {
+        moveNoToSafeRandomSpot();
+      }
+    }, { passive: true });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = Math.random() > 0.2 ? "❤️" : "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.setProperty("--drift", (-60 + Math.random() * 120) + "px");
+      heart.style.fontSize = (16 + Math.random() * 18) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    function yesClick() {
+      main.style.display = "none";
+      love.style.display = "block";
+      noBtn.style.display = "none";
+
+      music.volume = 0.55;
+      music.play().catch(() => {});
+
+      if (!heartInterval) {
+        for (let i = 0; i < 10; i++) {
+          setTimeout(createHeart, i * 130);
+        }
+
+        heartInterval = setInterval(createHeart, 220);
+      }
+    }
+
+    yesBtn.addEventListener("click", yesClick);
+    noBtn.setAttribute("tabindex", "-1");
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        placeNoNearYesInitially();
+      }, 120);
+    });
+
+    window.addEventListener("resize", () => {
+      if (love.style.display !== "block") {
+        placeNoNearYesInitially();
+      }
+    });
+  </script>
+</body>
+</html>
